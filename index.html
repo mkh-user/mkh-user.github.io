@@ -19,14 +19,14 @@
       --text-primary: #f4f4f6;
       --text-secondary: #9c9cab;
       --text-muted: #6f6f7e;
-      --accent: #26d9b8;
-      --accent-soft: rgba(38, 217, 184, 0.12);
-      --accent-border: rgba(38, 217, 184, 0.35);
+      --accent: #24d6cc;
+      --accent-soft: rgba(36, 214, 204, 0.12);
+      --accent-border: rgba(36, 214, 204, 0.35);
       --tag-bg: rgba(255, 255, 255, 0.05);
       --tag-text: #b8b8c6;
       --action-bg: rgba(255, 255, 255, 0.04);
       --action-hover: rgba(255, 255, 255, 0.09);
-      --focus-ring: rgba(38, 217, 184, 0.4);
+      --focus-ring: rgba(36, 214, 204, 0.4);
       --toast-bg: #f4f4f6;
       --toast-text: #0a0a0c;
       --radius-lg: 14px;
@@ -48,14 +48,14 @@
       --text-primary: #111114;
       --text-secondary: #585866;
       --text-muted: #828292;
-      --accent: #0b9e86;
-      --accent-soft: rgba(11, 158, 134, 0.1);
-      --accent-border: rgba(11, 158, 134, 0.35);
+      --accent: #0a9696;
+      --accent-soft: rgba(10, 150, 150, 0.1);
+      --accent-border: rgba(10, 150, 150, 0.35);
       --tag-bg: #f2f2f6;
       --tag-text: #4a4a58;
       --action-bg: #f6f6f9;
       --action-hover: #ececf2;
-      --focus-ring: rgba(11, 158, 134, 0.35);
+      --focus-ring: rgba(10, 150, 150, 0.35);
       --toast-bg: #111114;
       --toast-text: #ffffff;
     }
@@ -369,6 +369,7 @@
       gap: 12px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
+      scroll-padding-inline: 8%;
       scroll-behavior: smooth;
       scrollbar-width: none;
       padding: 6px 2px;
@@ -383,12 +384,12 @@
     }
 
     .carousel-card {
-      flex: 0 0 calc(46% - 6px);
+      flex: 0 0 calc(40% - 6px);
       scroll-snap-align: start;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px;
+      padding: 14px;
       text-decoration: none;
       color: inherit;
       display: flex;
@@ -890,11 +891,11 @@
         const hasStart = pos > 4;
         const hasEnd = pos < maxScroll - 4;
         if (currentLang === 'fa') {
-          track.style.setProperty('--fade-left', hasEnd ? '10%' : '0%');
-          track.style.setProperty('--fade-right', hasStart ? '90%' : '100%');
+          track.style.setProperty('--fade-left', hasEnd ? '7%' : '0%');
+          track.style.setProperty('--fade-right', hasStart ? '93%' : '100%');
         } else {
-          track.style.setProperty('--fade-left', hasStart ? '10%' : '0%');
-          track.style.setProperty('--fade-right', hasEnd ? '90%' : '100%');
+          track.style.setProperty('--fade-left', hasStart ? '7%' : '0%');
+          track.style.setProperty('--fade-right', hasEnd ? '93%' : '100%');
         }
       }
 
