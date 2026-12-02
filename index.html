@@ -19,14 +19,14 @@
       --text-primary: #f4f4f6;
       --text-secondary: #9c9cab;
       --text-muted: #6f6f7e;
-      --accent: #22d3ee;
-      --accent-soft: rgba(34, 211, 238, 0.12);
-      --accent-border: rgba(34, 211, 238, 0.35);
+      --accent: #26d9b8;
+      --accent-soft: rgba(38, 217, 184, 0.12);
+      --accent-border: rgba(38, 217, 184, 0.35);
       --tag-bg: rgba(255, 255, 255, 0.05);
       --tag-text: #b8b8c6;
       --action-bg: rgba(255, 255, 255, 0.04);
       --action-hover: rgba(255, 255, 255, 0.09);
-      --focus-ring: rgba(34, 211, 238, 0.4);
+      --focus-ring: rgba(38, 217, 184, 0.4);
       --toast-bg: #f4f4f6;
       --toast-text: #0a0a0c;
       --radius-lg: 14px;
@@ -48,14 +48,14 @@
       --text-primary: #111114;
       --text-secondary: #585866;
       --text-muted: #828292;
-      --accent: #0891b2;
-      --accent-soft: rgba(8, 145, 178, 0.1);
-      --accent-border: rgba(8, 145, 178, 0.35);
+      --accent: #0b9e86;
+      --accent-soft: rgba(11, 158, 134, 0.1);
+      --accent-border: rgba(11, 158, 134, 0.35);
       --tag-bg: #f2f2f6;
       --tag-text: #4a4a58;
       --action-bg: #f6f6f9;
       --action-hover: #ececf2;
-      --focus-ring: rgba(8, 145, 178, 0.35);
+      --focus-ring: rgba(11, 158, 134, 0.35);
       --toast-bg: #111114;
       --toast-text: #ffffff;
     }
@@ -372,13 +372,10 @@
       scroll-behavior: smooth;
       scrollbar-width: none;
       padding: 6px 2px;
-      -webkit-mask-image: linear-gradient(to right, black 0%, black 88%, transparent 100%);
-      mask-image: linear-gradient(to right, black 0%, black 88%, transparent 100%);
-    }
-
-    html[dir="rtl"] .carousel-track {
-      -webkit-mask-image: linear-gradient(to left, black 0%, black 88%, transparent 100%);
-      mask-image: linear-gradient(to left, black 0%, black 88%, transparent 100%);
+      --fade-left: 0%;
+      --fade-right: 100%;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black var(--fade-left), black var(--fade-right), transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black var(--fade-left), black var(--fade-right), transparent 100%);
     }
 
     .carousel-track::-webkit-scrollbar {
@@ -882,9 +879,30 @@
         if (key === 'l') applyLang(currentLang === 'en' ? 'fa' : 'en');
       });
 
+      function updateCarouselFade(track) {
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        if (maxScroll <= 2) {
+          track.style.setProperty('--fade-left', '0%');
+          track.style.setProperty('--fade-right', '100%');
+          return;
+        }
+        const pos = Math.abs(track.scrollLeft);
+        const hasStart = pos > 4;
+        const hasEnd = pos < maxScroll - 4;
+        if (currentLang === 'fa') {
+          track.style.setProperty('--fade-left', hasEnd ? '10%' : '0%');
+          track.style.setProperty('--fade-right', hasStart ? '90%' : '100%');
+        } else {
+          track.style.setProperty('--fade-left', hasStart ? '10%' : '0%');
+          track.style.setProperty('--fade-right', hasEnd ? '90%' : '100%');
+        }
+      }
+
       ['projects-track', 'orgs-track'].forEach(id => {
         const track = document.getElementById(id);
         let paused = false;
+        track.addEventListener('scroll', () => updateCarouselFade(track), { passive: true });
+        window.addEventListener('resize', () => updateCarouselFade(track));
         track.addEventListener('mouseenter', () => { paused = true; });
         track.addEventListener('mouseleave', () => { paused = false; });
         track.addEventListener('touchstart', () => { paused = true; }, { passive: true });
@@ -913,6 +931,7 @@
 
       applyTheme(currentTheme);
       applyLang(currentLang);
+      ['projects-track', 'orgs-track'].forEach(id => updateCarouselFade(document.getElementById(id)));
     })();
   </script>
 </body>
