@@ -126,6 +126,47 @@
       max-width: 640px;
       margin: 0 auto;
       padding: 44px 20px 56px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .container > * {
+      animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .container > *:nth-child(1) { animation-delay: 0.03s; }
+    .container > *:nth-child(2) { animation-delay: 0.07s; }
+    .container > *:nth-child(3) { animation-delay: 0.11s; }
+    .container > *:nth-child(4) { animation-delay: 0.15s; }
+    .container > *:nth-child(5) { animation-delay: 0.19s; }
+    .container > *:nth-child(6) { animation-delay: 0.23s; }
+    .container > *:nth-child(7) { animation-delay: 0.27s; }
+    .container > *:nth-child(8) { animation-delay: 0.31s; }
+    .container > *:nth-child(9) { animation-delay: 0.35s; }
+
+    .cursor-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(36, 214, 204, 0.055), transparent 70%);
+    }
+
+    [data-theme="light"] .cursor-glow {
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(10, 150, 150, 0.045), transparent 70%);
     }
 
     /* Header */
@@ -667,6 +708,7 @@
   </style>
 </head>
 <body>
+  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
   <main class="container">
     <header class="header">
       <div class="identity">
@@ -1077,6 +1119,18 @@
           }
         }, 4200);
       });
+
+      const glow = document.getElementById('cursor-glow');
+      if (window.matchMedia('(pointer: fine)').matches && glow) {
+        document.addEventListener('mousemove', (e) => {
+          glow.style.setProperty('--mx', e.clientX + 'px');
+          glow.style.setProperty('--my', e.clientY + 'px');
+          glow.style.opacity = '1';
+        }, { passive: true });
+        document.addEventListener('mouseleave', () => {
+          glow.style.opacity = '0';
+        });
+      }
 
       applyTheme(currentTheme);
       applyLang(currentLang);
