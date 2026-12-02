@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +7,7 @@
   <title>Mahan Khalili — @mkh-user</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #0a0a0c;
@@ -19,13 +19,14 @@
       --text-primary: #f4f4f6;
       --text-secondary: #9c9cab;
       --text-muted: #6f6f7e;
-      --accent-soft: rgba(255, 255, 255, 0.07);
+      --accent: #34d399;
+      --accent-soft: rgba(52, 211, 153, 0.12);
+      --accent-border: rgba(52, 211, 153, 0.35);
       --tag-bg: rgba(255, 255, 255, 0.05);
       --tag-text: #b8b8c6;
       --action-bg: rgba(255, 255, 255, 0.04);
-      --action-hover: rgba(255, 255, 255, 0.1);
-      --status-dot: #34d399;
-      --focus-ring: rgba(255, 255, 255, 0.28);
+      --action-hover: rgba(255, 255, 255, 0.09);
+      --focus-ring: rgba(52, 211, 153, 0.4);
       --toast-bg: #f4f4f6;
       --toast-text: #0a0a0c;
       --radius-lg: 14px;
@@ -33,6 +34,7 @@
       --radius-sm: 8px;
       --radius-pill: 999px;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-fa: 'Vazirmatn', 'Inter', sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
@@ -46,13 +48,14 @@
       --text-primary: #111114;
       --text-secondary: #585866;
       --text-muted: #828292;
-      --accent-soft: rgba(17, 17, 20, 0.06);
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.1);
+      --accent-border: rgba(5, 150, 105, 0.35);
       --tag-bg: #f2f2f6;
       --tag-text: #4a4a58;
       --action-bg: #f6f6f9;
       --action-hover: #ececf2;
-      --status-dot: #10b981;
-      --focus-ring: rgba(17, 17, 20, 0.25);
+      --focus-ring: rgba(5, 150, 105, 0.35);
       --toast-bg: #111114;
       --toast-text: #ffffff;
     }
@@ -74,16 +77,20 @@
       background-color: var(--bg);
       color: var(--text-primary);
       font-family: var(--font-sans);
-      line-height: 1.55;
+      line-height: 1.6;
       transition: background-color 0.2s ease, color 0.2s ease;
       overflow-x: hidden;
     }
 
+    html[lang="fa"] body {
+      font-family: var(--font-fa);
+    }
+
     .container {
       width: 100%;
-      max-width: 620px;
+      max-width: 640px;
       margin: 0 auto;
-      padding: 48px 20px 64px;
+      padding: 44px 20px 56px;
     }
 
     /* Header */
@@ -102,21 +109,14 @@
       min-width: 0;
     }
 
-    .monogram {
-      width: 54px;
-      height: 54px;
+    .avatar {
+      width: 60px;
+      height: 60px;
       flex-shrink: 0;
-      border-radius: 14px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-border);
       background: var(--surface);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono);
-      font-size: 1rem;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
       user-select: none;
     }
 
@@ -142,21 +142,178 @@
     .handle {
       font-family: var(--font-mono);
       font-size: 0.8125rem;
-      color: var(--text-muted);
+      color: var(--accent);
     }
 
     .tagline {
       margin-top: 4px;
       font-size: 0.875rem;
       color: var(--text-secondary);
-      line-height: 1.45;
     }
 
-    .theme-btn {
-      width: 40px;
-      height: 40px;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       flex-shrink: 0;
+    }
+
+    .icon-btn {
+      height: 36px;
+      min-width: 36px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent-border);
+      color: var(--text-primary);
+    }
+
+    .icon-btn:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Connect Grid */
+    .connect-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .connect-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .connect-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .connect-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 12px;
       border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .connect-pill:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent-border);
+      transform: translateY(-1px);
+    }
+
+    .connect-pill svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .connect-pill:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* About Card */
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .about-text {
+      font-size: 0.925rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .about-text strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .about-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-border);
+      transition: opacity 0.15s ease;
+    }
+
+    .about-link:hover {
+      opacity: 0.82;
+    }
+
+    /* Carousels */
+    .carousel-section {
+      margin-bottom: 24px;
+    }
+
+    .carousel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .carousel-title {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .carousel-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-secondary);
@@ -167,283 +324,104 @@
       transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
-    .theme-btn:hover {
+    .carousel-btn:hover {
       background: var(--surface-hover);
-      border-color: var(--border-hover);
+      border-color: var(--accent-border);
       color: var(--text-primary);
     }
 
-    .theme-btn:focus-visible,
-    .connect-pill:focus-visible,
-    .filter-tab:focus-visible,
-    .card-action:focus-visible,
-    .org-card:focus-visible {
-      outline: 2px solid var(--focus-ring);
-      outline-offset: 2px;
-    }
-
-    /* Quick Connect Strip */
-    .connect-strip {
+    .carousel-track {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-
-    .connect-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      min-height: 38px;
-      padding: 0 13px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-secondary);
-      font-family: var(--font-sans);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .connect-pill:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-hover);
-      color: var(--text-primary);
-    }
-
-    .connect-pill svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-    }
-
-    /* About Card */
-    .about-card {
-      padding: 16px 18px;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      margin-bottom: 28px;
-    }
-
-    .section-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .about-text {
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    .about-text strong {
-      color: var(--text-primary);
-      font-weight: 500;
-    }
-
-    .focus-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 12px;
-    }
-
-    .focus-tag {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      color: var(--tag-text);
-      background: var(--tag-bg);
-      padding: 3px 8px;
-      border-radius: var(--radius-pill);
-    }
-
-    /* Filter Bar */
-    .filter-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding-bottom: 4px;
     }
 
-    .tabs {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px;
-      border-radius: 11px;
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .carousel-card {
+      flex: 0 0 calc(50% - 6px);
+      scroll-snap-align: start;
       background: var(--surface);
       border: 1px solid var(--border);
-    }
-
-    .filter-tab {
-      min-height: 32px;
-      padding: 0 12px;
-      border: none;
-      border-radius: 8px;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: var(--font-sans);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .filter-tab:hover {
-      color: var(--text-primary);
-    }
-
-    .filter-tab[aria-selected="true"] {
-      background: var(--accent-soft);
-      color: var(--text-primary);
-    }
-
-    .count-label {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    /* Portal Cards */
-    .links-list {
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-decoration: none;
+      color: inherit;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
     }
 
-    .portal-card {
-      padding: 15px 16px;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+    .carousel-card:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
     }
 
-    .portal-card:hover {
-      border-color: var(--border-hover);
-    }
-
-    .card-header {
+    .card-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .card-title-row {
-      display: flex;
-      align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
     .card-title {
-      font-size: 0.9375rem;
-      font-weight: 500;
+      font-size: 0.95rem;
+      font-weight: 600;
       color: var(--text-primary);
-      letter-spacing: -0.01em;
     }
 
-    .card-tag {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      color: var(--tag-text);
-      background: var(--tag-bg);
-      padding: 2px 7px;
-      border-radius: var(--radius-pill);
-      line-height: 1.4;
+    .card-arrow {
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+
+    .carousel-card:hover .card-arrow {
+      color: var(--accent);
     }
 
     .card-desc {
-      margin-top: 5px;
-      font-size: 0.8125rem;
+      font-size: 0.825rem;
       color: var(--text-secondary);
       line-height: 1.5;
     }
 
-    .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
+    .card-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
-    .card-action {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 32px;
-      padding: 0 11px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--action-bg);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-      font-weight: 500;
-      text-decoration: none;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .card-action:hover {
-      background: var(--action-hover);
-      border-color: var(--border-hover);
-    }
-
-    .card-action.secondary {
-      color: var(--text-secondary);
-    }
-
-    .card-action.secondary:hover {
-      color: var(--text-primary);
-    }
-
-    .card-action svg {
-      width: 13px;
-      height: 13px;
-      flex-shrink: 0;
-      transition: transform 0.15s ease;
-    }
-
-    .card-action:hover svg {
-      transform: translate(1px, -1px);
-    }
-
-    /* Stack & Contributions */
+    /* Stack */
     .meta-section {
-      margin-top: 28px;
-      padding: 16px 18px;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border);
       background: var(--surface);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .meta-row {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 28px;
     }
 
     .meta-label {
       font-family: var(--font-mono);
-      font-size: 0.6875rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--text-muted);
+      margin-bottom: 10px;
     }
 
     .chip-row {
@@ -453,60 +431,72 @@
     }
 
     .stack-chip {
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      padding: 3px 9px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 4px 10px;
       border-radius: var(--radius-sm);
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border: 1px solid transparent;
     }
 
     .stack-chip.primary {
-      color: var(--text-primary);
-      font-weight: 500;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
     }
 
     /* Footer */
     .footer {
-      margin-top: 36px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.75rem;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
 
     .footer-left {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 8px;
     }
 
     .status-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: var(--status-dot);
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
       flex-shrink: 0;
     }
 
-    .kbd-hint {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    kbd {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      padding: 1px 5px;
-      border-radius: 4px;
+    .source-link {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .source-link:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent-border);
+      color: var(--accent);
     }
 
     /* Toast */
@@ -517,39 +507,27 @@
       transform: translateX(-50%) translateY(16px);
       background: var(--toast-bg);
       color: var(--toast-text);
-      padding: 9px 16px;
+      padding: 8px 16px;
       border-radius: var(--radius-pill);
-      font-size: 0.8125rem;
+      font-size: 0.82rem;
       font-weight: 500;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
       z-index: 50;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
     }
 
-    .toast.visible {
+    .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
 
-    @media (max-width: 480px) {
-      .container {
-        padding: 32px 16px 48px;
+    @media (max-width: 540px) {
+      .carousel-card {
+        flex: 0 0 85%;
       }
-
-      .monogram {
-        width: 46px;
-        height: 46px;
-        font-size: 0.9375rem;
-      }
-
-      h1 {
-        font-size: 1.125rem;
-      }
-
-      .kbd-hint {
-        display: none;
+      .connect-row-3 {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -558,140 +536,111 @@
   <main class="container">
     <header class="header">
       <div class="identity">
-        <div class="monogram" aria-hidden="true">MK</div>
+        <img class="avatar" src="profile.png" alt="Mahan Khalili" />
         <div class="identity-text">
           <div class="name-row">
-            <h1>Mahan Khalili</h1>
+            <h1 data-i18n="name">Mahan Khalili</h1>
             <span class="handle">@mkh-user</span>
           </div>
-          <p class="tagline">Systems &amp; Software Architect · Technical Leadership &amp; Governance · Open Source Maintainer</p>
+          <p class="tagline" data-i18n="tagline">Systems &amp; Software Architect · Technical Leadership &amp; Governance</p>
         </div>
       </div>
 
-      <button
-        type="button"
-        id="theme-toggle"
-        class="theme-btn"
-        aria-label="Switch to light theme"
-        title="Toggle theme (T)"
-      >
-        <svg id="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2"></path>
-          <path d="M12 20v2"></path>
-          <path d="m4.93 4.93 1.41 1.41"></path>
-          <path d="m17.66 17.66 1.41 1.41"></path>
-          <path d="M2 12h2"></path>
-          <path d="M20 12h2"></path>
-          <path d="m6.34 17.66-1.41 1.41"></path>
-          <path d="m19.07 4.93-1.41 1.41"></path>
-        </svg>
-        <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
-          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-        </svg>
-      </button>
+      <div class="header-actions">
+        <button type="button" id="lang-toggle" class="icon-btn" aria-label="Switch language">FA</button>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle theme" title="Toggle theme (T)">
+          <svg id="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-15.66 5.66-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
     </header>
 
-    <nav class="connect-strip" aria-label="Direct links">
-      <a class="connect-pill" href="https://github.com/mkh-user" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
-        </svg>
-        <span>GitHub</span>
-      </a>
-
-      <a class="connect-pill" href="https://www.linkedin.com/in/mahan-khalili/" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M4.98 3.5a2.49 2.49 0 1 0 0 4.98 2.49 2.49 0 0 0 0-4.98ZM3 9h4v12H3V9Zm7 0h3.83v1.64h.05c.53-1.01 1.84-2.08 3.79-2.08 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.58c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94V21h-4V9Z"/>
-        </svg>
-        <span>LinkedIn</span>
-      </a>
-
-      <a class="connect-pill" href="https://t.me/mahan_khalili_dev" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M21.94 4.35a1 1 0 0 0-1.06-.16L2.76 11.6a1 1 0 0 0 .06 1.88l4.53 1.54 1.75 5.48a1 1 0 0 0 1.66.4l2.58-2.55 4.46 3.26a1 1 0 0 0 1.57-.58l3-15.6a1 1 0 0 0-.43-1.08ZM9.6 15.2l-.82 2.8-.93-2.92 9.4-6.48-7.65 6.6Z"/>
-        </svg>
-        <span>Telegram</span>
-      </a>
-
-      <a class="connect-pill" href="mailto:mahan.khalili@shopeekapp.ir">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect width="20" height="16" x="2" y="4" rx="2"></rect>
-          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-        </svg>
-        <span>Email</span>
-      </a>
-
-      <button type="button" id="copy-email-btn" class="connect-pill" aria-label="Copy email address">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
-          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-        </svg>
-        <span>Copy Email</span>
-      </button>
+    <nav class="connect-grid" aria-label="Direct links">
+      <div class="connect-row-2">
+        <a class="connect-pill" href="https://github.com/mkh-user" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a class="connect-pill" href="https://www.linkedin.com/in/mahan-khalili/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.49 2.49 0 1 0 0 4.98 2.49 2.49 0 0 0 0-4.98ZM3 9h4v12H3V9Zm7 0h3.83v1.64h.05c.53-1.01 1.84-2.08 3.79-2.08 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.58c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94V21h-4V9Z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+      <div class="connect-row-3">
+        <a class="connect-pill" href="https://t.me/mahan_khalili_dev" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.35a1 1 0 0 0-1.06-.16L2.76 11.6a1 1 0 0 0 .06 1.88l4.53 1.54 1.75 5.48a1 1 0 0 0 1.66.4l2.58-2.55 4.46 3.26a1 1 0 0 0 1.57-.58l3-15.6a1 1 0 0 0-.43-1.08ZM9.6 15.2l-.82 2.8-.93-2.92 9.4-6.48-7.65 6.6Z"/></svg>
+          <span data-i18n="telegram">Telegram</span>
+        </a>
+        <a class="connect-pill" href="mailto:mahan.khalili@shopeekapp.ir">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+          <span data-i18n="email">Email</span>
+        </a>
+        <button type="button" id="copy-email-btn" class="connect-pill" aria-label="Copy email address">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+          <span data-i18n="copyEmail">Copy Email</span>
+        </button>
+      </div>
     </nav>
 
     <section class="about-card" aria-label="About">
-      <div class="section-eyebrow">About</div>
-      <p class="about-text">
-        Systems &amp; Software Architect from Iran working primarily with <strong>Rust</strong> and <strong>Python</strong>. I architect and build everything from low-level internal solutions to <strong>React + FastAPI</strong> web products, alongside maintaining open-source tools like <strong>@piteengine</strong>.
-      </p>
-      <div class="focus-tags">
-        <span class="focus-tag">Software Architecture</span>
-        <span class="focus-tag">Security &amp; In-Depth Defense</span>
-        <span class="focus-tag">AI Engineering</span>
-        <span class="focus-tag">Systems Programming</span>
-        <span class="focus-tag">Open Source Maintenance</span>
-      </div>
+      <div class="section-eyebrow" data-i18n="aboutTitle">About</div>
+      <p class="about-text" id="about-text"></p>
     </section>
 
-    <section aria-label="Portal links">
-      <div class="filter-bar">
-        <div class="tabs" role="tablist" aria-label="Filter items by category">
-          <button type="button" class="filter-tab" role="tab" data-category="all" aria-selected="true">All</button>
-          <button type="button" class="filter-tab" role="tab" data-category="projects" aria-selected="false">Projects</button>
-          <button type="button" class="filter-tab" role="tab" data-category="orgs" aria-selected="false">Organizations</button>
+    <section class="carousel-section" aria-label="Projects">
+      <div class="carousel-header">
+        <span class="carousel-title" data-i18n="projectsTitle">Featured Projects</span>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn" data-target="projects-track" data-dir="-1" aria-label="Previous project">‹</button>
+          <button type="button" class="carousel-btn" data-target="projects-track" data-dir="1" aria-label="Next project">›</button>
         </div>
-        <span id="item-count" class="count-label" aria-live="polite">12 items</span>
       </div>
-
-      <div id="links-list" class="links-list"></div>
+      <div id="projects-track" class="carousel-track"></div>
     </section>
 
-    <section class="meta-section" aria-label="Tech stack and contributions">
-      <div class="meta-row">
-        <div class="meta-label">Core Stack</div>
-        <div class="chip-row">
-          <span class="stack-chip primary">Rust</span>
-          <span class="stack-chip primary">Python</span>
-          <span class="stack-chip primary">TypeScript / JS</span>
-          <span class="stack-chip">FastAPI</span>
-          <span class="stack-chip">React</span>
-          <span class="stack-chip">Godot / GDScript</span>
-          <span class="stack-chip">PyTorch</span>
-          <span class="stack-chip">Docker</span>
-          <span class="stack-chip">Linux</span>
+    <section class="carousel-section" aria-label="Organizations">
+      <div class="carousel-header">
+        <span class="carousel-title" data-i18n="orgsTitle">Organizations</span>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn" data-target="orgs-track" data-dir="-1" aria-label="Previous organization">‹</button>
+          <button type="button" class="carousel-btn" data-target="orgs-track" data-dir="1" aria-label="Next organization">›</button>
         </div>
       </div>
+      <div id="orgs-track" class="carousel-track"></div>
+    </section>
 
-      <div class="meta-row">
-        <div class="meta-label">Open Source Contributions</div>
-        <div class="chip-row">
-          <span class="stack-chip">Godot Engine</span>
-          <span class="stack-chip">Shields.io</span>
-          <span class="stack-chip">PyFENN</span>
-          <span class="stack-chip">Awesome Lists</span>
-          <span class="stack-chip">Lorien</span>
-        </div>
+    <section class="meta-section" aria-label="Core Stack">
+      <div class="meta-label" data-i18n="stackTitle">Core Stack</div>
+      <div class="chip-row">
+        <span class="stack-chip primary">Rust</span>
+        <span class="stack-chip primary">Python</span>
+        <span class="stack-chip primary">TypeScript</span>
+        <span class="stack-chip">React</span>
+        <span class="stack-chip">FastAPI</span>
+        <span class="stack-chip">Docker</span>
+        <span class="stack-chip">Linux</span>
+        <span class="stack-chip">SQLite / MySQL</span>
       </div>
     </section>
 
     <footer class="footer">
       <div class="footer-left">
         <span class="status-dot" aria-hidden="true"></span>
-        <span>mkh-user.github.io · 2,000+ hrs logged on WakaTime</span>
+        <span>mkh-user.github.io</span>
       </div>
-      <span class="kbd-hint">Press <kbd>T</kbd> for theme</span>
+      <div class="footer-right">
+        <a class="source-link" href="https://github.com/mkh-user/mkh-user.github.io" target="_blank" rel="noopener noreferrer" aria-label="View page source on GitHub" title="Source on GitHub">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        </a>
+      </div>
     </footer>
   </main>
 
@@ -701,347 +650,187 @@
     (function () {
       const EMAIL = 'mahan.khalili@shopeekapp.ir';
 
-      const ITEMS = [
+      const I18N = {
+        en: {
+          name: 'Mahan Khalili',
+          tagline: 'Systems & Software Architect · Technical Leadership & Governance',
+          telegram: 'Telegram',
+          email: 'Email',
+          copyEmail: 'Copy Email',
+          copied: 'Email copied to clipboard',
+          aboutTitle: 'About',
+          aboutHtml: 'I architect and build software across the stack—from low-level <strong>Rust</strong> systems to full-stack <strong>React + FastAPI</strong> web products—focused on clean structure, speed, and reliability. Alongside client work and technical leadership, I am building <a class="about-link" href="https://github.com/piteengine/pite" target="_blank" rel="noopener noreferrer"><strong>Pite Engine</strong></a>, an open-source 2D game engine in Rust with Python scripting and a built-in editor.',
+          projectsTitle: 'Featured Projects',
+          orgsTitle: 'Organizations',
+          stackTitle: 'Core Stack'
+        },
+        fa: {
+          name: 'ماهان خلیلی',
+          tagline: 'معمار سیستم و نرم‌افزار · رهبری فنی و حاکمیت نرم‌افزار',
+          telegram: 'تلگرام',
+          email: 'ایمیل',
+          copyEmail: 'کپی ایمیل',
+          copied: 'ایمیل در کلیپ‌بورد کپی شد',
+          aboutTitle: 'درباره من',
+          aboutHtml: 'من نرم‌افزارها را در تمام لایه‌ها طراحی و پیاده‌سازی می‌کنم—از سیستم‌های سطح پایین با <strong>Rust</strong> تا محصولات وب فول‌استک با <strong>React + FastAPI</strong>—با تمرکز بر ساختار تمیز، سرعت و پایداری. در کنار پروژه‌های سازمانی و رهبری فنی، در حال ساخت <a class="about-link" href="https://github.com/piteengine/pite" target="_blank" rel="noopener noreferrer"><strong>Pite Engine</strong></a> هستم؛ یک موتور بازی‌سازی دوبعدی متن‌باز با هسته Rust، اسکریپت‌نویسی Python و ادیتور داخلی.',
+          projectsTitle: 'پروژه‌های شاخص',
+          orgsTitle: 'سازمان‌ها و تیم‌ها',
+          stackTitle: 'تکنولوژی‌های اصلی'
+        }
+      };
+
+      const PROJECTS = [
         {
-          id: 'pite-engine',
           title: 'Pite Engine',
-          description: 'Open-source 2D game engine in Rust with Python scripting and a built-in editor — built for simplicity, ownership, and performance.',
+          url: 'https://github.com/piteengine/pite',
           tag: 'Rust · Python',
-          category: 'projects',
-          links: [
-            { label: 'GitHub', url: 'https://github.com/piteengine/pite', primary: true },
-            { label: 'Docs', url: 'https://piteengine.github.io/pite/', primary: false }
-          ]
+          desc: {
+            en: 'Open-source 2D game engine in Rust with Python scripting and a built-in editor.',
+            fa: 'موتور بازی ۲بعدی متن‌باز با هسته Rust، اسکریپت‌نویسی Python و ادیتور داخلی.'
+          }
         },
         {
-          id: 'graphite',
-          title: 'Graphite',
-          description: 'In-process, zero-dependency, pure-Python embedded knowledge graph database with clean domain modeling.',
-          tag: 'Python',
-          category: 'projects',
-          links: [
-            { label: 'GitHub', url: 'https://github.com/mkh-user/graphite', primary: true },
-            { label: 'Docs', url: 'https://mkh-user.github.io/graphite', primary: false }
-          ]
-        },
-        {
-          id: 'text-forge',
-          title: 'Text Forge',
-          description: 'Modular, scriptable, language-agnostic lightweight code editor built entirely in Godot Engine and GDScript.',
-          tag: 'GDScript',
-          category: 'projects',
-          links: [
-            { label: 'GitHub', url: 'https://github.com/text-forge/text-forge', primary: true },
-            { label: 'Website', url: 'https://text-forge.github.io', primary: false }
-          ]
-        },
-        {
-          id: 'enhex',
-          title: 'EnhEx',
-          description: 'Cross-language, safe, readable, and maintainable wrapper around Regular Expressions compiled from Rust & WASM.',
-          tag: 'Rust · WASM',
-          category: 'projects',
-          links: [
-            { label: 'GitHub', url: 'https://github.com/mkh-user/enhex', primary: true },
-            { label: 'npm', url: 'https://www.npmjs.com/package/enhexjs', primary: false }
-          ]
-        },
-        {
-          id: 'shopeek',
           title: 'Shopeek',
-          description: 'Automated sales analytics and CRM platform for Iranian online shops.',
+          url: 'https://shopeekapp.ir',
           tag: 'FastAPI · React',
-          category: 'projects',
-          links: [
-            { label: 'Website', url: 'https://shopeekapp.ir', primary: true }
-          ]
+          desc: {
+            en: 'Automated sales analytics and CRM platform for Iranian online shops.',
+            fa: 'پلتفرم تحلیل فروش و CRM خودکار برای فروشگاه‌های آنلاین.'
+          }
         },
         {
-          id: 'learn-kit',
-          title: 'LearnKit',
-          description: 'Zero-dependency pure-GDScript machine learning toolkit running on GPU for Godot games.',
-          tag: 'GDScript · GLSL',
-          category: 'projects',
-          links: [
-            { label: 'GitHub', url: 'https://github.com/mkh-user/learn-kit', primary: true }
-          ]
+          title: 'Graphite',
+          url: 'https://mkh-user.github.io/graphite',
+          tag: 'Python · PyTest',
+          desc: {
+            en: 'In-process, zero-dependency structured graph database.',
+            fa: 'پایگاه‌داده گراف ساخت‌یافته درون‌پردازشی بدون وابستگی.'
+          }
         },
         {
-          id: 'telesense',
-          title: 'Telesense',
-          description: 'Lightweight behavioural telemetry SDK to improve UX (Open Source Contribution).',
-          tag: 'TypeScript',
-          category: 'projects',
-          links: [
-            { label: 'GitHub', url: 'https://github.com/EbParsa/Telesense', primary: true },
-            { label: 'Docs', url: 'https://EbParsa.github.io/Telesense/', primary: false }
-          ]
-        },
-        {
-          id: 'oss-standard',
-          title: 'Open Source Standard',
-          description: 'Centralized maintenance guides and documentation-as-code standards for open source projects.',
-          tag: 'Markdown · Python',
-          category: 'projects',
-          links: [
-            { label: 'Docs', url: 'https://mkh-user.github.io/oss-standard', primary: true }
-          ]
-        },
-        {
-          id: 'org-piteengine',
-          title: 'Pite Engine',
-          description: 'Organization building and maintaining the Python-native 2D game engine ecosystem.',
-          tag: 'Org',
-          category: 'orgs',
-          links: [
-            { label: 'GitHub', url: 'https://github.com/piteengine', primary: true },
-            { label: 'Docs', url: 'https://piteengine.github.io/pite/', primary: false }
-          ]
-        },
-        {
-          id: 'org-text-forge',
           title: 'Text Forge',
-          description: 'Organization maintaining the open-source Godot code editor and its extensions.',
-          tag: 'Org',
-          category: 'orgs',
-          links: [
-            { label: 'GitHub', url: 'https://github.com/text-forge', primary: true },
-            { label: 'Website', url: 'https://text-forge.github.io', primary: false }
-          ]
-        },
-        {
-          id: 'org-subject-team',
-          title: 'Subject Team',
-          description: 'Providing custom software applications and engineering services for medium-scale businesses.',
-          tag: 'Org',
-          category: 'orgs',
-          links: [
-            { label: 'GitHub', url: 'https://github.com/Subject-Team', primary: true }
-          ]
-        },
-        {
-          id: 'org-ebtekar-web',
-          title: 'Ebtekar Web',
-          description: 'High-level web services built on modern web technologies.',
-          tag: 'Org',
-          category: 'orgs',
-          links: [
-            { label: 'GitHub', url: 'https://github.com/EbtekarWeb', primary: true }
-          ]
+          url: 'https://text-forge.github.io',
+          tag: 'Godot · GDScript',
+          desc: {
+            en: 'Modular and hackable lightweight code editor.',
+            fa: 'ویرایشگر کد سبک، ماژولار و قابل شخصی‌سازی.'
+          }
         }
       ];
 
-      const state = {
-        activeCategory: 'all',
-        theme: 'dark'
-      };
-
-      const rootEl = document.documentElement;
-      const linksListEl = document.getElementById('links-list');
-      const itemCountEl = document.getElementById('item-count');
-      const themeToggleBtn = document.getElementById('theme-toggle');
-      const iconSun = document.getElementById('icon-sun');
-      const iconMoon = document.getElementById('icon-moon');
-      const copyEmailBtn = document.getElementById('copy-email-btn');
-      const toastEl = document.getElementById('toast');
-      const tabButtons = Array.from(document.querySelectorAll('.filter-tab'));
-
-      let toastTimer = null;
-
-      function showToast(message) {
-        if (toastTimer) {
-          clearTimeout(toastTimer);
+      const ORGS = [
+        {
+          title: 'Subject Team',
+          url: 'https://github.com/subject-team',
+          tag: 'Co-Founder',
+          desc: {
+            en: 'Providing custom software architecture and applications for businesses.',
+            fa: 'ارائه معماری نرم‌افزار و اپلیکیشن‌های اختصاصی برای کسب‌وکارها.'
+          }
+        },
+        {
+          title: 'Text Forge',
+          url: 'https://github.com/text-forge',
+          tag: 'Lead Maintainer',
+          desc: {
+            en: 'Maintaining a modular code editor built entirely in Godot Engine.',
+            fa: 'نگهداری و توسعه ویرایشگر کد ماژولار مبتنی بر موتور گودو.'
+          }
+        },
+        {
+          title: 'Ebtekar Web',
+          url: 'https://github.com/EbtekarWeb',
+          tag: 'Lead Member',
+          desc: {
+            en: 'High-level web services built on modern web technologies.',
+            fa: 'توسعه سرویس‌های وب مدرن با تکنولوژی‌های روز.'
+          }
         }
-        toastEl.textContent = message;
-        toastEl.classList.add('visible');
-        toastTimer = setTimeout(function () {
-          toastEl.classList.remove('visible');
-        }, 2200);
+      ];
+
+      let currentLang = localStorage.getItem('lang') || 'en';
+      let currentTheme = localStorage.getItem('theme') || 'dark';
+
+      function applyTheme(theme) {
+        currentTheme = theme;
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+        document.getElementById('icon-sun').style.display = theme === 'dark' ? 'block' : 'none';
+        document.getElementById('icon-moon').style.display = theme === 'light' ? 'block' : 'none';
       }
 
-      function applyTheme(nextTheme) {
-        state.theme = nextTheme;
-        rootEl.setAttribute('data-theme', nextTheme);
-        if (nextTheme === 'dark') {
-          iconSun.style.display = 'block';
-          iconMoon.style.display = 'none';
-          themeToggleBtn.setAttribute('aria-label', 'Switch to light theme');
-        } else {
-          iconSun.style.display = 'none';
-          iconMoon.style.display = 'block';
-          themeToggleBtn.setAttribute('aria-label', 'Switch to dark theme');
-        }
-        try {
-          localStorage.setItem('mkh_portal_theme', nextTheme);
-        } catch (err) {
-          // Ignore storage restrictions
-        }
+      function renderCards(containerId, items) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = items.map(item => `
+          <a class="carousel-card" href="${item.url}" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="card-top">
+                <span class="card-title">${item.title}</span>
+                <span class="card-arrow">↗</span>
+              </div>
+              <p class="card-desc">${item.desc[currentLang]}</p>
+            </div>
+            <span class="card-tag">${item.tag}</span>
+          </a>
+        `).join('');
       }
 
-      function initTheme() {
-        let saved = null;
-        try {
-          saved = localStorage.getItem('mkh_portal_theme');
-        } catch (err) {
-          saved = null;
-        }
-        if (saved === 'light' || saved === 'dark') {
-          applyTheme(saved);
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-          applyTheme('light');
-        } else {
-          applyTheme('dark');
-        }
-      }
+      function applyLang(lang) {
+        currentLang = lang;
+        localStorage.setItem('lang', lang);
+        document.documentElement.setAttribute('lang', lang);
+        document.documentElement.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
+        document.getElementById('lang-toggle').textContent = lang === 'en' ? 'FA' : 'EN';
 
-      function createArrowSvg() {
-        const ns = 'http://www.w3.org/2000/svg';
-        const svg = document.createElementNS(ns, 'svg');
-        svg.setAttribute('viewBox', '0 0 24 24');
-        svg.setAttribute('fill', 'none');
-        svg.setAttribute('stroke', 'currentColor');
-        svg.setAttribute('stroke-width', '1.9');
-        svg.setAttribute('stroke-linecap', 'round');
-        svg.setAttribute('stroke-linejoin', 'round');
-        svg.setAttribute('aria-hidden', 'true');
-
-        const p1 = document.createElementNS(ns, 'path');
-        p1.setAttribute('d', 'M7 17 17 7');
-        const p2 = document.createElementNS(ns, 'path');
-        p2.setAttribute('d', 'M7 7h10v10');
-
-        svg.appendChild(p1);
-        svg.appendChild(p2);
-        return svg;
-      }
-
-      function renderItems() {
-        const filtered = state.activeCategory === 'all'
-          ? ITEMS
-          : ITEMS.filter(function (item) {
-              return item.category === state.activeCategory;
-            });
-
-        linksListEl.textContent = '';
-
-        filtered.forEach(function (item) {
-          const card = document.createElement('article');
-          card.className = 'portal-card';
-
-          const header = document.createElement('div');
-          header.className = 'card-header';
-
-          const titleRow = document.createElement('div');
-          titleRow.className = 'card-title-row';
-
-          const title = document.createElement('h2');
-          title.className = 'card-title';
-          title.textContent = item.title;
-
-          const tag = document.createElement('span');
-          tag.className = 'card-tag';
-          tag.textContent = item.tag;
-
-          titleRow.appendChild(title);
-          titleRow.appendChild(tag);
-          header.appendChild(titleRow);
-
-          const desc = document.createElement('p');
-          desc.className = 'card-desc';
-          desc.textContent = item.description;
-
-          const actions = document.createElement('div');
-          actions.className = 'card-actions';
-
-          item.links.forEach(function (link) {
-            const a = document.createElement('a');
-            a.className = link.primary ? 'card-action' : 'card-action secondary';
-            a.href = link.url;
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-
-            const label = document.createElement('span');
-            label.textContent = link.label;
-
-            a.appendChild(label);
-            a.appendChild(createArrowSvg());
-            actions.appendChild(a);
-          });
-
-          card.appendChild(header);
-          card.appendChild(desc);
-          card.appendChild(actions);
-
-          linksListEl.appendChild(card);
+        const dict = I18N[lang];
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
         });
+        document.getElementById('about-text').innerHTML = dict.aboutHtml;
 
-        itemCountEl.textContent = filtered.length === 1 ? '1 item' : filtered.length + ' items';
+        renderCards('projects-track', PROJECTS);
+        renderCards('orgs-track', ORGS);
       }
 
-      function setCategory(category) {
-        state.activeCategory = category;
-        tabButtons.forEach(function (btn) {
-          const isSelected = btn.getAttribute('data-category') === category;
-          btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-        });
-        renderItems();
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
       }
 
-      function copyEmail() {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(EMAIL).then(
-            function () {
-              showToast('Copied ' + EMAIL);
-            },
-            function () {
-              fallbackCopy(EMAIL);
-            }
-          );
-        } else {
-          fallbackCopy(EMAIL);
-        }
-      }
-
-      function fallbackCopy(text) {
-        const area = document.createElement('textarea');
-        area.value = text;
-        area.setAttribute('readonly', '');
-        area.style.position = 'fixed';
-        area.style.left = '-9999px';
-        document.body.appendChild(area);
-        area.select();
-        try {
-          document.execCommand('copy');
-          showToast('Copied ' + text);
-        } catch (err) {
-          showToast(text);
-        }
-        document.body.removeChild(area);
-      }
-
-      themeToggleBtn.addEventListener('click', function () {
-        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
       });
 
-      copyEmailBtn.addEventListener('click', copyEmail);
+      document.getElementById('lang-toggle').addEventListener('click', () => {
+        applyLang(currentLang === 'en' ? 'fa' : 'en');
+      });
 
-      tabButtons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          setCategory(btn.getAttribute('data-category'));
+      document.getElementById('copy-email-btn').addEventListener('click', () => {
+        navigator.clipboard.writeText(EMAIL).then(() => {
+          showToast(I18N[currentLang].copied);
         });
       });
 
-      document.addEventListener('keydown', function (event) {
-        if (event.metaKey || event.ctrlKey || event.altKey) return;
-        const tag = event.target && event.target.tagName ? event.target.tagName.toLowerCase() : '';
-        if (tag === 'input' || tag === 'textarea') return;
-        if (event.key === 't' || event.key === 'T') {
-          applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      document.querySelectorAll('.carousel-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const track = document.getElementById(btn.dataset.target);
+          const dir = Number(btn.dataset.dir);
+          const step = track.clientWidth * 0.85;
+          track.scrollBy({ left: dir * step * (currentLang === 'fa' ? -1 : 1), behavior: 'smooth' });
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key.toLowerCase() === 't' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+          applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
         }
       });
 
-      initTheme();
-      renderItems();
+      applyTheme(currentTheme);
+      applyLang(currentLang);
     })();
   </script>
 </body>
