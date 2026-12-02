@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Mahan Khalili (@mkh-user) — Systems & Software Architect, Technical Leadership & Governance, Open Source Maintainer." />
-  <title>Mahan Khalili — @mkh-user</title>
+  <meta name="description" content="Mahan Khalili (@mkh-user) - Systems & Software Architect, Technical Leadership & Governance, Open Source Maintainer." />
+  <title>Mahan Khalili · @mkh-user</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -19,14 +19,14 @@
       --text-primary: #f4f4f6;
       --text-secondary: #9c9cab;
       --text-muted: #6f6f7e;
-      --accent: #2dd4bf;
-      --accent-soft: rgba(45, 212, 191, 0.12);
-      --accent-border: rgba(45, 212, 191, 0.35);
+      --accent: #22d3ee;
+      --accent-soft: rgba(34, 211, 238, 0.12);
+      --accent-border: rgba(34, 211, 238, 0.35);
       --tag-bg: rgba(255, 255, 255, 0.05);
       --tag-text: #b8b8c6;
       --action-bg: rgba(255, 255, 255, 0.04);
       --action-hover: rgba(255, 255, 255, 0.09);
-      --focus-ring: rgba(45, 212, 191, 0.4);
+      --focus-ring: rgba(34, 211, 238, 0.4);
       --toast-bg: #f4f4f6;
       --toast-text: #0a0a0c;
       --radius-lg: 14px;
@@ -48,14 +48,14 @@
       --text-primary: #111114;
       --text-secondary: #585866;
       --text-muted: #828292;
-      --accent: #0d9488;
-      --accent-soft: rgba(13, 148, 136, 0.1);
-      --accent-border: rgba(13, 148, 136, 0.35);
+      --accent: #0891b2;
+      --accent-soft: rgba(8, 145, 178, 0.1);
+      --accent-border: rgba(8, 145, 178, 0.35);
       --tag-bg: #f2f2f6;
       --tag-text: #4a4a58;
       --action-bg: #f6f6f9;
       --action-hover: #ececf2;
-      --focus-ring: rgba(13, 148, 136, 0.35);
+      --focus-ring: rgba(8, 145, 178, 0.35);
       --toast-bg: #111114;
       --toast-text: #ffffff;
     }
@@ -80,6 +80,33 @@
       line-height: 1.6;
       transition: background-color 0.2s ease, color 0.2s ease;
       overflow-x: hidden;
+      position: relative;
+    }
+
+    @media (min-width: 900px) {
+      body::before,
+      body::after {
+        content: '';
+        position: fixed;
+        top: 15%;
+        width: 340px;
+        height: 340px;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+        opacity: 0.08;
+        filter: blur(60px);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      body::before {
+        left: -120px;
+      }
+
+      body::after {
+        right: -120px;
+        top: 45%;
+      }
     }
 
     html[lang="fa"] body {
@@ -345,6 +372,13 @@
       scroll-behavior: smooth;
       scrollbar-width: none;
       padding: 6px 2px;
+      -webkit-mask-image: linear-gradient(to right, black 0%, black 88%, transparent 100%);
+      mask-image: linear-gradient(to right, black 0%, black 88%, transparent 100%);
+    }
+
+    html[dir="rtl"] .carousel-track {
+      -webkit-mask-image: linear-gradient(to left, black 0%, black 88%, transparent 100%);
+      mask-image: linear-gradient(to left, black 0%, black 88%, transparent 100%);
     }
 
     .carousel-track::-webkit-scrollbar {
@@ -352,7 +386,7 @@
     }
 
     .carousel-card {
-      flex: 0 0 calc(50% - 6px);
+      flex: 0 0 calc(46% - 6px);
       scroll-snap-align: start;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -641,6 +675,7 @@
         <span>mkh-user.github.io</span>
       </div>
       <div class="footer-right">
+        <span class="kbd-hint" data-i18n-html="kbdHint">Press <kbd>T</kbd> for theme · <kbd>L</kbd> for language</span>
         <a class="source-link" href="https://github.com/mkh-user/mkh-user.github.io" target="_blank" rel="noopener noreferrer" aria-label="View page source on GitHub" title="Source on GitHub">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="16 18 22 12 16 6"></polyline>
@@ -668,10 +703,11 @@
           copyEmail: 'Copy Email',
           copied: 'Email copied to clipboard',
           aboutTitle: 'About',
-          aboutHtml: 'I architect and build software across the stack—from low-level <strong>Rust</strong> systems to full-stack <strong>React + FastAPI</strong> web products—focused on clean structure, speed, and reliability. Alongside client work and technical leadership, I am building <a class="about-link" href="https://github.com/piteengine/pite" target="_blank" rel="noopener noreferrer"><strong>Pite Engine</strong></a>, an open-source 2D game engine in Rust with Python scripting and a built-in editor.',
+          aboutHtml: 'I architect and build software across the stack, from low-level <strong>Rust</strong> systems to full-stack <strong>React + FastAPI</strong> web products, focused on clean structure, speed, and reliability. Alongside client work and technical leadership, I am building <a class="about-link" href="https://github.com/piteengine/pite" target="_blank" rel="noopener noreferrer"><strong>Pite Engine</strong></a>, an open-source 2D game engine in Rust with Python scripting and a built-in editor.',
           projectsTitle: 'Featured Projects',
           orgsTitle: 'Organizations',
-          stackTitle: 'Core Stack'
+          stackTitle: 'Core Stack',
+          kbdHint: 'Press <kbd>T</kbd> for theme · <kbd>L</kbd> for language'
         },
         fa: {
           name: 'ماهان خلیلی',
@@ -683,10 +719,11 @@
           copyEmail: 'کپی ایمیل',
           copied: 'ایمیل در کلیپ‌بورد کپی شد',
           aboutTitle: 'درباره من',
-          aboutHtml: 'من نرم‌افزارها را در تمام لایه‌ها طراحی و پیاده‌سازی می‌کنم—از سیستم‌های سطح پایین با <strong>Rust</strong> تا محصولات وب فول‌استک با <strong>React + FastAPI</strong>—با تمرکز بر ساختار تمیز، سرعت و پایداری. در کنار پروژه‌های سازمانی و رهبری فنی، در حال ساخت <a class="about-link" href="https://github.com/piteengine/pite" target="_blank" rel="noopener noreferrer"><strong>Pite Engine</strong></a> هستم؛ یک موتور بازی‌سازی دوبعدی متن‌باز با هسته Rust، اسکریپت‌نویسی Python و ادیتور داخلی.',
+          aboutHtml: 'من نرم‌افزارها را در تمام لایه‌ها طراحی و پیاده‌سازی می‌کنم، از سیستم‌های سطح پایین با <strong>Rust</strong> تا محصولات وب فول‌استک با <strong>React + FastAPI</strong>، با تمرکز بر ساختار تمیز، سرعت و پایداری. در کنار پروژه‌های سازمانی و رهبری فنی، در حال ساخت <a class="about-link" href="https://github.com/piteengine/pite" target="_blank" rel="noopener noreferrer"><strong>موتور بازی پایت</strong></a> هستم؛ یک موتور بازی‌سازی دوبعدی متن‌باز با هسته Rust، اسکریپت‌نویسی Python و ادیتور داخلی.',
           projectsTitle: 'پروژه‌های شاخص',
           orgsTitle: 'سازمان‌ها و تیم‌ها',
-          stackTitle: 'تکنولوژی‌های اصلی'
+          stackTitle: 'تکنولوژی‌های اصلی',
+          kbdHint: 'کلید <kbd>T</kbd> برای تم · کلید <kbd>L</kbd> برای زبان'
         }
       };
 
@@ -798,6 +835,10 @@
           const key = el.getAttribute('data-i18n');
           if (dict[key]) el.textContent = dict[key];
         });
+        document.querySelectorAll('[data-i18n-html]').forEach(el => {
+          const key = el.getAttribute('data-i18n-html');
+          if (dict[key]) el.innerHTML = dict[key];
+        });
         document.getElementById('about-text').innerHTML = dict.aboutHtml;
 
         renderCards('projects-track', PROJECTS);
@@ -835,9 +876,39 @@
       });
 
       document.addEventListener('keydown', (e) => {
-        if (e.key.toLowerCase() === 't' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
-          applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
-        }
+        if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+        const key = e.key.toLowerCase();
+        if (key === 't') applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        if (key === 'l') applyLang(currentLang === 'en' ? 'fa' : 'en');
+      });
+
+      ['projects-track', 'orgs-track'].forEach(id => {
+        const track = document.getElementById(id);
+        let paused = false;
+        track.addEventListener('mouseenter', () => { paused = true; });
+        track.addEventListener('mouseleave', () => { paused = false; });
+        track.addEventListener('touchstart', () => { paused = true; }, { passive: true });
+        track.addEventListener('touchend', () => { paused = false; });
+
+        setInterval(() => {
+          if (paused) return;
+          const maxScroll = track.scrollWidth - track.clientWidth;
+          if (maxScroll <= 0) return;
+          const step = track.clientWidth * 0.46;
+          if (currentLang === 'fa') {
+            if (Math.abs(track.scrollLeft) >= maxScroll - 4) {
+              track.scrollTo({ left: 0, behavior: 'smooth' });
+            } else {
+              track.scrollBy({ left: -step, behavior: 'smooth' });
+            }
+          } else {
+            if (track.scrollLeft >= maxScroll - 4) {
+              track.scrollTo({ left: 0, behavior: 'smooth' });
+            } else {
+              track.scrollBy({ left: step, behavior: 'smooth' });
+            }
+          }
+        }, 4200);
       });
 
       applyTheme(currentTheme);
