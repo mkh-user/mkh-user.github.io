@@ -485,6 +485,100 @@
       border-color: var(--accent-border);
     }
 
+    /* Experience */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .exp-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .exp-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .exp-role {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .exp-org {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .exp-date {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    html[lang="fa"] .exp-date {
+      font-family: var(--font-fa);
+    }
+
+    /* CTA */
+    .cta-card {
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .cta-text {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .cta-text strong {
+      color: var(--text-primary);
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--accent);
+      color: var(--bg);
+      transform: translateY(-1px);
+    }
+
     /* Footer */
     .footer {
       display: flex;
@@ -653,6 +747,11 @@
       <div id="orgs-track" class="carousel-track"></div>
     </section>
 
+    <section class="meta-section" aria-label="Experience">
+      <div class="meta-label" data-i18n="expTitle">Experience</div>
+      <div id="exp-list" class="exp-list"></div>
+    </section>
+
     <section class="meta-section" aria-label="Core Stack">
       <div class="meta-label" data-i18n="stackTitle">Core Stack</div>
       <div class="chip-row">
@@ -665,6 +764,14 @@
         <span class="stack-chip">Linux</span>
         <span class="stack-chip">SQLite / MySQL</span>
       </div>
+    </section>
+
+    <section class="cta-card" aria-label="Collaboration">
+      <div class="cta-text">
+        <strong data-i18n="ctaTitle">Open to Architecture &amp; Leadership</strong>
+        <span data-i18n="ctaDesc">Available for systems architecture consulting, technical leadership, and select projects.</span>
+      </div>
+      <a class="cta-btn" href="mailto:mahan.khalili@shopeekapp.ir" data-i18n="ctaBtn">Get in Touch</a>
     </section>
 
     <footer class="footer">
@@ -704,7 +811,11 @@
           aboutHtml: 'I architect and build software across the stack, from low-level <strong>Rust</strong> systems to full-stack <strong>React + FastAPI</strong> web products, focused on clean structure, speed, and reliability. Alongside client work and technical leadership, I am building <a class="about-link" href="https://github.com/piteengine/pite" target="_blank" rel="noopener noreferrer"><strong>Pite Engine</strong></a>, an open-source 2D game engine in Rust with Python scripting and a built-in editor.',
           projectsTitle: 'Featured Projects',
           orgsTitle: 'Organizations',
+          expTitle: 'Experience',
           stackTitle: 'Core Stack',
+          ctaTitle: 'Open to Architecture & Leadership',
+          ctaDesc: 'Available for systems architecture consulting, technical leadership, and select projects.',
+          ctaBtn: 'Get in Touch',
           kbdHint: 'Press <kbd>T</kbd> for theme · <kbd>L</kbd> for language'
         },
         fa: {
@@ -720,7 +831,11 @@
           aboutHtml: 'من نرم‌افزارها را در تمام لایه‌ها طراحی و پیاده‌سازی می‌کنم، از سیستم‌های سطح پایین با <strong>Rust</strong> تا محصولات وب فول‌استک با <strong>React + FastAPI</strong>، با تمرکز بر ساختار تمیز، سرعت و پایداری. در کنار پروژه‌های سازمانی و رهبری فنی، در حال ساخت <a class="about-link" href="https://github.com/piteengine/pite" target="_blank" rel="noopener noreferrer"><strong>موتور بازی پایت</strong></a> هستم؛ یک موتور بازی‌سازی دوبعدی متن‌باز با هسته Rust، اسکریپت‌نویسی Python و ادیتور داخلی.',
           projectsTitle: 'پروژه‌های شاخص',
           orgsTitle: 'سازمان‌ها و تیم‌ها',
+          expTitle: 'سوابق و تجربه‌ها',
           stackTitle: 'تکنولوژی‌های اصلی',
+          ctaTitle: 'آماده همکاری در معماری و رهبری فنی',
+          ctaDesc: 'برای مشاوره معماری سیستم، رهبری فنی تیم‌ها و پروژه‌های منتخب در دسترس هستم.',
+          ctaBtn: 'ارسال پیام',
           kbdHint: 'کلید <kbd>T</kbd> برای تم · کلید <kbd>L</kbd> برای زبان'
         }
       };
@@ -794,6 +909,24 @@
         }
       ];
 
+      const EXPERIENCE = [
+        {
+          role: { en: 'Software System Architect', fa: 'معمار سیستم نرم‌افزار' },
+          org: { en: 'Self-Employed', fa: 'فعالیت مستقل' },
+          date: { en: 'Sep 2025 – Present', fa: 'شهریور ۱۴۰۴ – اکنون' }
+        },
+        {
+          role: { en: 'Co-Founder', fa: 'هم‌بنیان‌گذار' },
+          org: { en: 'Subject Team', fa: 'تیم سابجکت' },
+          date: { en: 'Sep 2022 – Present', fa: 'شهریور ۱۴۰۱ – اکنون' }
+        },
+        {
+          role: { en: 'Designer', fa: 'طراح' },
+          org: { en: 'CodeGraphicFonts', fa: 'CodeGraphicFonts' },
+          date: { en: 'Aug 2023 – Dec 2025', fa: 'مرداد ۱۴۰۲ – آذر ۱۴۰۴' }
+        }
+      ];
+
       let currentLang = localStorage.getItem('lang') || 'en';
       let currentTheme = localStorage.getItem('theme') || 'dark';
 
@@ -821,6 +954,19 @@
         `).join('');
       }
 
+      function renderExperience() {
+        const list = document.getElementById('exp-list');
+        list.innerHTML = EXPERIENCE.map(item => `
+          <div class="exp-item">
+            <div>
+              <div class="exp-role">${item.role[currentLang]}</div>
+              <div class="exp-org">${item.org[currentLang]}</div>
+            </div>
+            <span class="exp-date">${item.date[currentLang]}</span>
+          </div>
+        `).join('');
+      }
+
       function applyLang(lang) {
         currentLang = lang;
         localStorage.setItem('lang', lang);
@@ -841,6 +987,7 @@
 
         renderCards('projects-track', PROJECTS);
         renderCards('orgs-track', ORGS);
+        renderExperience();
       }
 
       function showToast(msg) {
